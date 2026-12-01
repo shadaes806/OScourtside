@@ -91,7 +91,7 @@ style.theme_use("alt")
 
 style.configure(
     "Treeview",
-    background="#FFF9E6",
+    background="#FFFFFF",
     foreground="#4891CE",
     rowheight=32,
     font=("Arial", 11, "bold")
@@ -122,7 +122,7 @@ for column in columns:
     process_table.heading(column, text=column)
     process_table.column(column, width=160, anchor="center")
 
-process_table.pack(padx=25, pady=10, fill="x")
+
 
 
 # 5. Add sample processes
@@ -149,10 +149,20 @@ action_label.grid(row=0, column=0, padx=5, pady=5)
 
 action_choice = ttk.Combobox(
     input_frame,
-    values=["Passing 🏀", "Shooting ⛹️‍♀️", "Defending ⛹️‍♀️ ",
-            "Rebounding 🏀", "Stealing ️‍️‍⛹️‍♀️", "Blocking 🏀"],
+    values=[
+        "Passing 🏀",
+        "Shooting ⛹️‍♀️",
+        "Defending ⛹️‍♀️",
+        "Rebounding 🏀",
+        "Stealing 🏀",
+        "Blocking 🏀",
+        "Pick & Roll 🏀",
+        "Fast Break ⚡",
+        "Isolation 🏀",
+        "Zone Defense 🏀"
+    ],
     state="readonly",
-    width=15
+    width=22
 )
 action_choice.grid(row=0, column=1, padx=5, pady=5)
 action_choice.set("Passing 🏀")
@@ -195,6 +205,7 @@ font = ("Times New Roman", 15, "bold")
 priority_entry = tk.Entry(input_frame, width=8)
 priority_entry.grid(row=0, column=7, padx=5, pady=5)
 priority_entry.insert(0, "1")
+
 
 
 
@@ -280,6 +291,7 @@ add_button = tk.Button(
 
 add_button.pack(pady=5)
 
+
 # Status message
 message_label = tk.Label(
     content_frame,
@@ -290,6 +302,8 @@ message_label = tk.Label(
 )
 
 message_label.pack(pady=5)
+
+process_table.pack(padx=10, pady=25, fill="x")
 
 # -----------------------------
 # Draw the Gantt Chart
@@ -907,7 +921,7 @@ quantum_frame.pack(pady=10)
 
 quantum_label = tk.Label(
     quantum_frame,
-    text="Time Quantum:",
+    text="Shot Clock / Time Quantum:",
     bg="#F4F1EA",
     font=("Arial", 11, "bold")
 )
@@ -1019,7 +1033,55 @@ for column in result_columns:
 result_table.pack(padx=15, pady=5, fill="x")
 
 
+# -----------------------------
+# Coach's Playbook
+# -----------------------------
 
+playbook_frame = tk.LabelFrame(
+    content_frame,
+    text="🏀 COACH'S PLAYBOOK 🏀",
+    font=("Arial", 14, "bold"),
+    fg="#E3173E",
+    bg="#E9EDF0",
+    padx=12,
+    pady=10
+)
+playbook_frame.pack(padx=15, pady=15, fill="x")
+
+playbook_items = [
+    ("FCFS — First Come, First Served",
+     "Players take their turn in the order they arrive."),
+    ("SJF — Shortest Job First",
+     "Choose the available play with the shortest burst time."),
+    ("Round Robin",
+     "Each process gets a turn for the shot-clock time quantum."),
+    ("Priority Scheduling",
+     "The highest-priority process gets the ball first (smaller number = higher priority).")
+]
+
+for index, (algorithm, explanation) in enumerate(playbook_items):
+    play_label = tk.Label(
+        playbook_frame,
+        text=f"{algorithm}\\n{explanation}",
+        font=("Arial", 10),
+        fg="#363A37",
+        bg="#E9EDF0",
+        justify="left",
+        anchor="w",
+        wraplength=360,
+        padx=8,
+        pady=6
+    )
+    play_label.grid(
+        row=index // 2,
+        column=index % 2,
+        sticky="ew",
+        padx=6,
+        pady=4
+    )
+
+playbook_frame.columnconfigure(0, weight=1)
+playbook_frame.columnconfigure(1, weight=1)
 
 
 root.mainloop()
